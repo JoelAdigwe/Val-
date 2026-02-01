@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Valentine 💖</title>
+
+<style>
+  * {
+    box-sizing: border-box;
+    font-family: 'Poppins', system-ui, -apple-system;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #ff4ecd, #ff9a3c, #6a5cff);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 20px;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 420px;
+    background: rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(14px);
+    padding: 35px 25px;
+    border-radius: 28px;
+    text-align: center;
+    box-shadow: 0 25px 45px rgba(0,0,0,0.3);
+    color: #fff;
+    z-index: 2;
+  }
+
+  h1 {
+    font-size: 2.2rem;
+    margin-bottom: 30px;
+    text-shadow: 0 5px 12px rgba(0,0,0,0.35);
+  }
+
+  .buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  button {
+    padding: 18px;
+    font-size: 1.3rem;
+    border-radius: 60px;
+    border: none;
+    cursor: pointer;
+    color: white;
+    background: linear-gradient(135deg, #ff2f92, #ff6f3c);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+    transition: transform 0.15s ease;
+  }
+
+  button:active {
+    transform: scale(0.95);
+  }
+
+  /* Floating hearts */
+  .heart {
+    position: absolute;
+    bottom: -20px;
+    font-size: 20px;
+    animation: floatUp linear infinite;
+    opacity: 0.8;
+  }
+
+  @keyframes floatUp {
+    from {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+    to {
+      transform: translateY(-110vh) scale(1.5);
+      opacity: 0;
+    }
+  }
+
+  /* Popup */
+  .popup {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+  }
+
+  .popup-content {
+    background: white;
+    color: #ff2f92;
+    padding: 35px 45px;
+    border-radius: 25px;
+    font-size: 2rem;
+    font-weight: bold;
+    text-align: center;
+    animation: pop 0.4s ease;
+  }
+
+  @keyframes pop {
+    0% { transform: scale(0.5); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>Will you be my Valentine? 💘</h1>
+  <div class="buttons">
+    <button onclick="showLove()">Yes</button>
+    <button onclick="showLove()">Yes</button>
+  </div>
+</div>
+
+<div class="popup" id="popup" onclick="closeLove()">
+  <div class="popup-content">I love you ❤️</div>
+</div>
+
+<script>
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+    heart.style.fontSize = (16 + Math.random() * 24) + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 6000);
+  }
+
+  setInterval(createHeart, 300);
+
+  function showLove() {
+    document.getElementById("popup").style.display = "flex";
+  }
+
+  function closeLove() {
+    document.getElementById("popup").style.display = "none";
+  }
+</script>
+
+</body>
+</html>
